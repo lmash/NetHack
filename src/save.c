@@ -355,6 +355,11 @@ savegamestate(NHFILE *nhfp)
     save_msghistory(nhfp);
     save_gamelog(nhfp);
     save_luadata(nhfp);
+    /* #intrinsics notes (EDITLEVEL 4) */
+    Sfo_ulong(nhfp, &svi.inotes.ticked, "inotes-ticked");
+    Sfo_boolean(nhfp, &svi.inotes.can_pray, "inotes-can_pray");
+    Sfo_int(nhfp, &svi.inotes.protection, "inotes-protection");
+    Sfo_long(nhfp, &svi.inotes.last_prayed, "inotes-last_prayed");
     if (nhfp->structlevel)
         bflush(nhfp->fd);
     program_state.saving--;

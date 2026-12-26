@@ -19,9 +19,12 @@
  * Incrementing EDITLEVEL can be used to force invalidation of old bones
  * and save files.
  */
-#define EDITLEVEL 3 /* 1: mapseen has a levelmap (level map viewer);
+#define EDITLEVEL 4 /* 1: mapseen has a levelmap (level map viewer);
                          * 2: mapseen has an itemmem list (item finder);
-                         * 3: itemmem entries know if they're shop goods */
+                         * 3: itemmem entries know if they're shop goods;
+                         * 4: #intrinsics notes, after the lua data.
+                         * Saves from 3 on still load: restgamestate()
+                         * skips what their version didn't have. */
 
 /*
  * Development status possibilities.
@@ -71,7 +74,11 @@
  * to individual level files matter; changes to general game state don't)
  * but the extra complexity to support that is not worth the effort.]
  */
-#define VERSION_COMPATIBILITY 0x05000000L
+/* 5.0.1 with EDITLEVEL 3: older saves can't be read (EDITLEVEL 1-3
+   changed mapseen without keeping the old layout readable) */
+#define VERSION_COMPATIBILITY 0x05000103L
+/* the first version whose saves hold the #intrinsics notes */
+#define INOTES_INCARNATION 0x05000104UL
 
 /****************************************************************************/
 /* Version 5.0.x */

@@ -921,7 +921,9 @@ static const struct instance_globals_saved_h init_svh = {
 
 static const struct instance_globals_saved_i init_svi = {
     /* decl.c */
-    { 0, 0 }                             /* inv_pos */
+    { 0, 0 },                            /* inv_pos */
+    /* insight.c */
+    { 0UL, FALSE, 0, 0L }                /* inotes */
 };
 
 static const struct instance_globals_saved_k init_svk = {

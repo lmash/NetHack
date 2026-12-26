@@ -3641,6 +3641,7 @@ extern boolean comp_times(long);
 extern boolean check_version(struct version_info *, const char *, boolean,
                              unsigned long) NONNULLARG1;
 extern int uptodate(NHFILE *, const char *, unsigned long) NONNULLARG1;
+extern unsigned long savefile_incarnation(void);
 extern void store_version(NHFILE *) NONNULLARG1;
 extern unsigned long get_feature_notice_ver(char *) NO_NNARGS;
 extern unsigned long get_current_feature_ver(void);
