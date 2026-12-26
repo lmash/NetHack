@@ -2229,6 +2229,8 @@ dopray(void)
     /* set up p_type and p_alignment */
     if (!can_pray(TRUE))
         return ECMD_OK;
+    /* #intrinsics: the hero knows when they last prayed */
+    svi.inotes.last_prayed = svm.moves;
 
     if (wizard && gp.p_type >= 0) {
         static const char forcesuccess[] = "Force the gods to be pleased?";
