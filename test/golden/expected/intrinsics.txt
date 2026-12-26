@@ -1,0 +1,1286 @@
+scenario intrinsics  seed 42  faketime 2026-03-10T12:00:00Z
+
+=== start
+Velkommen wizard, welcome to NetHack!  You are a lawful human Valkyrie.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 7: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p - Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 8: ap>
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 0  (pick to change)
+ h - Can pray
+ i - Turn last prayed: not known  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+
+=== line 9: gh<ret>
+Protection? [number]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+[cursor 21,0]
+
+=== line 10: 2<ret>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 11: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a * Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+[screen-has 'a * Cold resistance': ok]
+[screen-has 'p * Telepathy': ok]
+[screen-has 'b - Fire resistance': ok]
+
+=== line 15: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: not known  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+[screen-has 'g - Protection: 2  (pick to change)': ok]
+[screen-has 'h * Can pray': ok]
+[screen-has 'i - Turn last prayed: not known  (pick to change)': ok]
+
+=== line 19: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 21: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a * Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 22: b
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a * Cold resistance
+ b + Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 23: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 24: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a * Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+[screen-has 'b - Fire resistance': ok]
+
+=== line 26: a<ret>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 27: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+[screen-has 'a - Cold resistance': ok]
+[screen-has 'p * Telepathy': ok]
+
+=== line 30: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 32: #pray<ret>
+Are you sure you want to pray? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,0]
+
+=== line 33: n
+Are you sure you want to pray? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 34: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 35: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: not known  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+[screen-has 'i - Turn last prayed: not known': ok]
+
+=== line 37: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,18]
+
+=== line 39: #pray<ret>
+Are you sure you want to pray? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 40,0]
+
+=== line 40: y
+You begin praying to Tyr.--More--
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 33,0]
+[screen-has 'You begin praying to Tyr.': ok]
+
+=== line 42: <ret>
+Force the gods to be pleased? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:1
+[cursor 39,0]
+
+=== line 44: n
+The kitten misses the goblin.  The goblin just misses!--More--
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:3
+[cursor 62,0]
+
+=== line 45: <ret>
+The kitten misses the goblin.  You finish your prayer.--More--
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 62,0]
+
+=== line 46: <ret>
+You feel that Tyr is displeased.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+
+=== line 47: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 48: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: 1 (3 turns ago)  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+[screen-has 'i - Turn last prayed: 1 (3 turns ago)  (pick to change)': ok]
+
+=== line 51: i<ret>
+Turn you last prayed? [number, 0 if not known]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+[cursor 47,0]
+
+=== line 52: 9999<ret>
+Turn 9999 hasn't happened; not changed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+[screen-has "Turn 9999 hasn't happened; not changed.": ok]
+
+=== line 54: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 55: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: 1 (3 turns ago)  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+
+=== line 56: i<ret>
+Turn you last prayed? [number, 0 if not known]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+[cursor 47,0]
+
+=== line 57: 2<ret>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+
+=== line 58: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 59: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+[screen-has 'i - Turn last prayed: 2 (2 turns ago)  (pick to change)': ok]
+
+=== line 61: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+
+=== line 63: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+
+=== line 64: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+
+=== line 65: g<ret>
+Protection? [number]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+[cursor 21,0]
+
+=== line 66: lots<ret>
+"lots" isn't a number; not changed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+[screen-has '"lots" isn\'t a number; not changed.': ok]
+
+=== line 69: S
+Really save? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 22,0]
+
+=== line 70: y
+Be seeing you...
+[cursor 0,1]
+[game exited]
+
+=== line 71: !restart
+Velkommen wizard, the human Valkyrie, welcome back to NetHack!--More--
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 70,0]
+
+=== line 72: <ret>
+Do you want to keep the save file? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 44,0]
+
+=== line 74: n
+Do you want to keep the save file? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+
+=== line 75: #intrinsics<ret>
+ Your notes (pick to tick or untick):
+
+ Lawful Human Valkyrie
+
+ Intrinsics / Extrinsics
+ a - Cold resistance
+ b - Fire resistance
+ c - Magic resistance
+ d - Poison resistance
+ e - Shock resistance
+ f - Sleep resistance
+ g - Acid resistance
+ h - Disintegration resistance
+ i - Stone resistance
+ j - Searching
+ k - Reflection
+ l - See invisible
+ m - Invisible
+ n - Stealth
+ o - Warning
+ p * Telepathy
+ q - Fast
+ r - Very fast
+ (1 of 2)
+[cursor 9,23]
+[screen-has 'a - Cold resistance': ok]
+[screen-has 'p * Telepathy': ok]
+
+=== line 78: >
+ a - Teleportitis
+ b - Teleport control
+ c - Free action
+ d - Slow digestion
+ e - Regeneration
+ f - Levitation
+ g - Protection: 2  (pick to change)
+ h * Can pray
+ i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+ (2 of 2)
+[cursor 9,9]
+[screen-has 'g - Protection: 2  (pick to change)': ok]
+[screen-has 'h * Can pray': ok]
+[screen-has 'i - Turn last prayed: 2 (2 turns ago)  (pick to change)': ok]
+
+=== line 82: <esc>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 40,18]
+
+=== line 84: #quit<ret>
+Really quit without saving? [yn] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 37,0]
+
+=== line 85: y
+Dump core? [ynq] (q)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 21,0]
+
+=== line 87: n
+Do you want your possessions identified? [ynq] (n)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                     --.---.---------
+                                     -...o...........
+                                     |..@f......$...|
+                                     |..............|
+                                     ----------------
+
+Wizard the Stripling           St:17 Dx:15 Co:16 In:7 Wi:10 Ch:10 Lawful
+Dlvl:1 $:0 HP:16(16) Pw:2(2) AC:6 Xp:1/0 T:4
+[cursor 51,0]
+
+=== line 89: q
+
+
+Since you were in wizard mode, the score list will not be checked.
+[cursor 0,5]
+[game exited]

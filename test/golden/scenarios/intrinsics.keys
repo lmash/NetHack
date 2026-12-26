@@ -1,0 +1,89 @@
+// #intrinsics notes page. Wizard mode, for the forced prayer.
+seed: 42
+faketime: 2026-03-10T12:00:00Z
+wizard: yes
+options: name:golden,role:valkyrie,race:human,gender:female,align:lawful,!autopickup,!legacy,!splash_screen,!tutorial,time,showexp,!mail,!tips
+---
+#intrinsics<ret>
+ap>
+gh<ret>
+2<ret>
+#intrinsics<ret>
+!screen-has a * Cold resistance
+!screen-has p * Telepathy
+!screen-has b - Fire resistance
+>
+!screen-has g - Protection: 2  (pick to change)
+!screen-has h * Can pray
+!screen-has i - Turn last prayed: not known  (pick to change)
+<esc>
+// Esc changes nothing; unticking works
+#intrinsics<ret>
+b
+<esc>
+#intrinsics<ret>
+!screen-has b - Fire resistance
+a<ret>
+#intrinsics<ret>
+!screen-has a - Cold resistance
+!screen-has p * Telepathy
+<esc>
+// declining to pray doesn't count as praying
+#pray<ret>
+n
+#intrinsics<ret>
+>
+!screen-has i - Turn last prayed: not known
+<esc>
+// a real prayer: the turn is filled in when it starts
+#pray<ret>
+y
+!screen-has You begin praying to Tyr.
+<ret>
+// (wizard mode asks this)
+n
+<ret>
+<ret>
+#intrinsics<ret>
+>
+!screen-has i - Turn last prayed: 1 (3 turns ago)  (pick to change)
+// it can be changed by hand; a turn still to come is refused
+i<ret>
+9999<ret>
+!screen-has Turn 9999 hasn't happened; not changed.
+#intrinsics<ret>
+>
+i<ret>
+2<ret>
+#intrinsics<ret>
+>
+!screen-has i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+<esc>
+// not a number: nothing changes
+#intrinsics<ret>
+>
+g<ret>
+lots<ret>
+!screen-has "lots" isn't a number; not changed.
+// the notes survive save and restore
+S
+y
+!restart
+<ret>
+// wizard mode only: keep the save file?
+n
+#intrinsics<ret>
+!screen-has a - Cold resistance
+!screen-has p * Telepathy
+>
+!screen-has g - Protection: 2  (pick to change)
+!screen-has h * Can pray
+!screen-has i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+<esc>
+// quit
+#quit<ret>
+y
+// wizard mode only: dump core?
+n
+// end-of-game questions: skip them all
+q
