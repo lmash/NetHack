@@ -2099,9 +2099,10 @@ inote_getnum(const char *prompt, long *result)
     return FALSE;
 }
 
-/* #intrinsics command */
-int
-dointrinsics(void)
+/* show the notes page once; returns the identifier of the line picked,
+   or 0 if none (the player is done) */
+staticfn int
+inote_menu(void)
 {
     struct intrinsic_notes *n = &svi.inotes;
     winid win;
@@ -2109,10 +2110,7 @@ dointrinsics(void)
     anything any;
     char buf[BUFSZ], align[BUFSZ], race[BUFSZ];
     const char *role;
-    int i, cnt;
-    unsigned long ticked = 0UL;
-    boolean can_pray = FALSE, chg_prot = FALSE, chg_prayed = FALSE;
-    long val;
+    int i, id = 0;
 
     win = create_nhwindow(NHW_MENU);
     start_menu(win, MENU_BEHAVE_STANDARD);
@@ -2125,60 +2123,68 @@ dointrinsics(void)
     add_menu_heading(win, buf);
     add_menu_str(win, "");
     add_menu_heading(win, "Intrinsics / Extrinsics");
+    /* the ticks are part of the text: not every interface marks
+       selected menu lines, and picking a line changes it right away */
     any = cg.zeroany;
     for (i = 0; i < SIZE(inote_lines); i++) {
         any.a_int = inote_lines[i].bit + 1;
-        add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR,
-                 inote_lines[i].name,
-                 (n->ticked & (1UL << inote_lines[i].bit))
-                     ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
+        Sprintf(buf, "[%c] %s",
+                (n->ticked & (1UL << inote_lines[i].bit)) ? 'X' : ' ',
+                inote_lines[i].name);
+        add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
+                 MENU_ITEMFLAGS_NONE);
     }
     any.a_int = INOTE_ID_PROTECTION;
-    Sprintf(buf, "Protection: %d  (pick to change)", n->protection);
+    Sprintf(buf, "Protection: %d", n->protection);
     add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
              MENU_ITEMFLAGS_NONE);
     any.a_int = INOTE_ID_CAN_PRAY;
-    add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, "Can pray",
-             n->can_pray ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
-    any.a_int = INOTE_ID_PRAYED;
-    if (n->last_prayed)
-        Sprintf(buf, "Turn last prayed: %ld (%ld turns ago)  (pick to change)",
-                n->last_prayed, svm.moves - n->last_prayed);
-    else
-        Strcpy(buf, "Turn last prayed: not known  (pick to change)");
+    Sprintf(buf, "[%c] Can pray", n->can_pray ? 'X' : ' ');
     add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
              MENU_ITEMFLAGS_NONE);
-    end_menu(win, "Your notes (pick to tick or untick):");
-    cnt = select_menu(win, PICK_ANY, &pick);
-    destroy_nhwindow(win);
-    if (cnt < 0) /* cancelled: nothing changes */
-        return ECMD_OK;
-
-    for (i = 0; i < cnt; i++) {
-        int id = pick[i].item.a_int;
-
-        if (id == INOTE_ID_CAN_PRAY)
-            can_pray = TRUE;
-        else if (id == INOTE_ID_PROTECTION)
-            chg_prot = TRUE;
-        else if (id == INOTE_ID_PRAYED)
-            chg_prayed = TRUE;
-        else if (id > 0 && id <= 32)
-            ticked |= 1UL << (id - 1);
-    }
-    if (cnt > 0)
+    any.a_int = INOTE_ID_PRAYED;
+    if (n->last_prayed)
+        Sprintf(buf, "Turn last prayed: %ld (%ld turns ago)",
+                n->last_prayed, svm.moves - n->last_prayed);
+    else
+        Strcpy(buf, "Turn last prayed: not known");
+    add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
+             MENU_ITEMFLAGS_NONE);
+    end_menu(win, "Your notes (pick a line to change it; Esc when done):");
+    if (select_menu(win, PICK_ONE, &pick) > 0) {
+        id = pick[0].item.a_int;
         free((genericptr_t) pick);
-    n->ticked = ticked;
-    n->can_pray = can_pray;
-    if (chg_prot && inote_getnum("Protection? [number]", &val))
-        n->protection = (int) val;
-    if (chg_prayed
-        && inote_getnum("Turn you last prayed? [number, 0 if not known]",
-                        &val)) {
-        if (val < 0L || val > svm.moves)
-            pline("Turn %ld hasn't happened; not changed.", val);
-        else
-            n->last_prayed = val;
+    }
+    destroy_nhwindow(win);
+    return id;
+}
+
+/* #intrinsics command: picking a line ticks or unticks it, or asks for
+   a number, then the page is shown again, until the player is done */
+int
+dointrinsics(void)
+{
+    struct intrinsic_notes *n = &svi.inotes;
+    int id;
+    long val;
+
+    while ((id = inote_menu()) != 0) {
+        if (id == INOTE_ID_CAN_PRAY) {
+            n->can_pray = !n->can_pray;
+        } else if (id == INOTE_ID_PROTECTION) {
+            if (inote_getnum("Protection? [number]", &val))
+                n->protection = (int) val;
+        } else if (id == INOTE_ID_PRAYED) {
+            if (inote_getnum("Turn you last prayed? [number, 0 if not known]",
+                             &val)) {
+                if (val < 0L || val > svm.moves)
+                    pline("Turn %ld hasn't happened; not changed.", val);
+                else
+                    n->last_prayed = val;
+            }
+        } else if (id > 0 && id <= 32) {
+            n->ticked ^= 1UL << (id - 1);
+        }
     }
     return ECMD_OK;
 }

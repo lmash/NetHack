@@ -165,7 +165,8 @@ another level, save/restore, no time used.
 ## What `intrinsics` covers
 
 Wizard mode, seed 42, the normal start. The `#intrinsics` notes page:
-ticking and unticking across its two pages, Esc, Protection, a declined
+ticking and unticking (`[X]` in the text) across its two pages,
+Protection, a declined
 and a real prayer, editing the turn last prayed, bad input, save/restore,
 no time used. See `doc/features/intrinsics.md`.
 

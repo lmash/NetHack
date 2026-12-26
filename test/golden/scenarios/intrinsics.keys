@@ -4,29 +4,32 @@ faketime: 2026-03-10T12:00:00Z
 wizard: yes
 options: name:golden,role:valkyrie,race:human,gender:female,align:lawful,!autopickup,!legacy,!splash_screen,!tutorial,time,showexp,!mail,!tips
 ---
+// the ticks are part of the text; picking a line changes it at once
+// and shows the page again
 #intrinsics<ret>
-ap>
-gh<ret>
-2<ret>
-#intrinsics<ret>
-!screen-has a * Cold resistance
-!screen-has p * Telepathy
-!screen-has b - Fire resistance
+!screen-has a - [ ] Cold resistance
+a
+!screen-has a - [X] Cold resistance
+p
+!screen-has p - [X] Telepathy
+!screen-has b - [ ] Fire resistance
 >
-!screen-has g - Protection: 2  (pick to change)
-!screen-has h * Can pray
-!screen-has i - Turn last prayed: not known  (pick to change)
+!screen-has g - Protection: 0
+g
+2<ret>
+>
+!screen-has g - Protection: 2
+h
+>
+!screen-has h - [X] Can pray
+!screen-has i - Turn last prayed: not known
 <esc>
-// Esc changes nothing; unticking works
+// still there next time; unticking
 #intrinsics<ret>
-b
-<esc>
-#intrinsics<ret>
-!screen-has b - Fire resistance
-a<ret>
-#intrinsics<ret>
-!screen-has a - Cold resistance
-!screen-has p * Telepathy
+!screen-has a - [X] Cold resistance
+a
+!screen-has a - [ ] Cold resistance
+!screen-has p - [X] Telepathy
 <esc>
 // declining to pray doesn't count as praying
 #pray<ret>
@@ -46,25 +49,23 @@ n
 <ret>
 #intrinsics<ret>
 >
-!screen-has i - Turn last prayed: 1 (3 turns ago)  (pick to change)
+!screen-has i - Turn last prayed: 1 (3 turns ago)
 // it can be changed by hand; a turn still to come is refused
-i<ret>
+i
 9999<ret>
 !screen-has Turn 9999 hasn't happened; not changed.
-#intrinsics<ret>
+<ret>
 >
-i<ret>
+i
 2<ret>
-#intrinsics<ret>
 >
-!screen-has i - Turn last prayed: 2 (2 turns ago)  (pick to change)
-<esc>
+!screen-has i - Turn last prayed: 2 (2 turns ago)
 // not a number: nothing changes
-#intrinsics<ret>
->
-g<ret>
+g
 lots<ret>
 !screen-has "lots" isn't a number; not changed.
+<ret>
+<esc>
 // the notes survive save and restore
 S
 y
@@ -73,12 +74,12 @@ y
 // wizard mode only: keep the save file?
 n
 #intrinsics<ret>
-!screen-has a - Cold resistance
-!screen-has p * Telepathy
+!screen-has a - [ ] Cold resistance
+!screen-has p - [X] Telepathy
 >
-!screen-has g - Protection: 2  (pick to change)
-!screen-has h * Can pray
-!screen-has i - Turn last prayed: 2 (2 turns ago)  (pick to change)
+!screen-has g - Protection: 2
+!screen-has h - [X] Can pray
+!screen-has i - Turn last prayed: 2 (2 turns ago)
 <esc>
 // quit
 #quit<ret>

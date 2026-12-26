@@ -6,28 +6,25 @@ Status: **done** (storage, prayer turn, page, test).
 
 `#intrinsics` opens a page of notes about your hero:
 
-    Your notes (pick to tick or untick):
+    Your notes (pick a line to change it; Esc when done):
 
      Lawful Human Valkyrie
 
      Intrinsics / Extrinsics
-     a * Cold resistance
-     b - Fire resistance
+     a - [X] Cold resistance
+     b - [ ] Fire resistance
      ...
-     (1 of 2)
+     g - Protection: 2
+     h - [X] Can pray
+     i - Turn last prayed: 6171 (412 turns ago)
 
-     ...
-     g - Protection: 2  (pick to change)
-     h * Can pray
-     i - Turn last prayed: 6171 (412 turns ago)  (pick to change)
-
-- **Tick or untick** a line by picking it (its letter), then press Return.
-  Ticked lines show `*`. The list is two pages: `>` and `<` turn them, and
-  ticks on both pages are kept.
-- **Protection** and **Turn last prayed**: pick the line, press Return,
-  then type the number. Return alone keeps the old value. To clear the turn,
-  type 0.
-- **Esc** closes the page without changing anything.
+- **Pick a line** (its letter) to tick or untick it. It changes at once and
+  the page is shown again, so you see the `[X]` appear. In tty the list is
+  two pages (`>` and `<`); curses usually fits it on one.
+- **Protection** and **Turn last prayed**: pick the line and type the
+  number. Return alone keeps the old value. To clear the turn, type 0.
+- **Esc** (or Return without picking) closes the page. Changes are kept as
+  you make them.
 - **The turn last prayed fills itself in** whenever you pray, from the
   moment you begin praying. Answering "no" to "Are you sure you want to
   pray?" doesn't count. For a game started before this feature, type the
@@ -55,11 +52,13 @@ teleport control, free action, slow digestion, regeneration, levitation.
 - **Prayer:** `dopray()` (`src/pray.c`) sets `last_prayed = svm.moves`
   after `can_pray(TRUE)` succeeds ("You begin praying to ..."). No random
   numbers.
-- **Page:** `dointrinsics()` (`src/insight.c`), a `PICK_ANY` menu with the
-  ticked lines preselected; what's selected when the player presses Return
-  becomes the new ticks. Protection and the turn are menu lines whose
-  selection means "ask for a number" (`inote_getnum()`). A turn later than
-  now is refused. Returns `ECMD_OK`.
+- **Page:** `dointrinsics()` (`src/insight.c`) shows `inote_menu()`, a
+  `PICK_ONE` menu, in a loop: each pick toggles a tick or asks for a number
+  (`inote_getnum()`), then the page is shown again; no pick ends it. The
+  ticks are in the line text (`[ ]`/`[X]`), not menu preselection: curses
+  doesn't mark selected lines, so a first version with a `PICK_ANY` menu
+  looked as if picking did nothing. A turn later than now is refused.
+  Returns `ECMD_OK`.
 - **Header:** alignment, race adjective and role (female name if there is
   one), capitalised: what the hero knows about themself.
 
@@ -88,7 +87,7 @@ unless the old data can no longer be read.
 
 ## Checked
 
-- Golden scenario `intrinsics` (wizard mode): ticking, unticking, Esc,
+- Golden scenario `intrinsics` (wizard mode): ticking, unticking,
   Protection, a declined prayer (turn stays "not known"), a real prayer
   ("Turn last prayed: 1 (3 turns ago)"), editing the turn, a future turn
   refused, non-numbers refused, save/restore. `selftest` passes. With the
@@ -97,5 +96,8 @@ unless the old data can no longer be read.
 - A copy of a real EDITLEVEL 3 save (a Valkyrie on Dlvl 11, T:31476) loads
   in the new build, saves in the new format and loads again.
 - `restore.c` and `version.c` compile with `-DSFCTOOL`.
-- Not checked: the curses interface. Loading a save from before EDITLEVEL 3
-  (none was at hand); it should now be refused with "Version mismatch".
+- Curses, by hand in a scratch folder: picking `a` turns the line into
+  `[X] Cold resistance` at once.
+- Not checked: curses in a scenario (the harness drives tty only). Loading a
+  save from before EDITLEVEL 3 (none was at hand); it should now be refused
+  with "Version mismatch".
