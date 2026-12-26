@@ -709,6 +709,8 @@ store_critical_bytes(NHFILE *nhfp)
  *   SF_DM_IL32LLP64_ON_I32LP64      (8) Windows x64 savefile on Unix 64
  *   SF_DM_MISMATCH                  (9) some other mismatch
  */
+static unsigned long sf_incarnation = 0UL; /* see savefile_incarnation() */
+
 int
 uptodate(NHFILE *nhfp, const char *name, unsigned long utdflags)
 {
@@ -742,7 +744,18 @@ uptodate(NHFILE *nhfp, const char *name, unsigned long utdflags)
         }
         return SF_OUTDATED;
     }
+    sf_incarnation = vers_info.incarnation;
     return sfstatus;
+}
+
+/* the version (incarnation) of the file uptodate() last accepted: when
+   restoring a game, that of its save file, which may be older than this
+   program (VERSION_COMPATIBILITY); restgamestate() reads only what was
+   in that version's save files */
+unsigned long
+savefile_incarnation(void)
+{
+    return sf_incarnation;
 }
 
 /*

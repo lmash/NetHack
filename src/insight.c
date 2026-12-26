@@ -2019,6 +2019,174 @@ doattributes(void)
     return ECMD_OK;
 }
 
+/*
+ * #intrinsics: the player's own notes about the hero (svi.inotes).
+ * The player ticks the intrinsics they know the hero has; the game never
+ * does, since it often grants one without telling the hero.  Only the
+ * turn last prayed is filled in by the game (dopray()).  Uses no game
+ * time and no random numbers.
+ */
+
+/* the intrinsics that can be ticked; each one's bit in inotes.ticked
+   (1 << value) is saved, so never renumber them: add new ones at the end */
+enum inote_bits {
+    INOTE_COLD_RES = 0, INOTE_FIRE_RES, INOTE_MAGIC_RES, INOTE_POISON_RES,
+    INOTE_SHOCK_RES, INOTE_SLEEP_RES, INOTE_SEARCHING, INOTE_REFLECTION,
+    INOTE_SEE_INVIS, INOTE_INVISIBLE, INOTE_STEALTH, INOTE_WARNING,
+    INOTE_TELEPATHY, INOTE_FAST, INOTE_VERY_FAST, INOTE_ACID_RES,
+    INOTE_DISINT_RES, INOTE_STONE_RES, INOTE_TELEPORTITIS, INOTE_TELE_CTRL,
+    INOTE_FREE_ACTION, INOTE_SLOW_DIGESTION, INOTE_REGENERATION,
+    INOTE_LEVITATION
+};
+
+/* in the order they're listed: resistances together */
+static const struct inote_line {
+    int bit;
+    const char *name;
+} inote_lines[] = {
+    { INOTE_COLD_RES, "Cold resistance" },
+    { INOTE_FIRE_RES, "Fire resistance" },
+    { INOTE_MAGIC_RES, "Magic resistance" },
+    { INOTE_POISON_RES, "Poison resistance" },
+    { INOTE_SHOCK_RES, "Shock resistance" },
+    { INOTE_SLEEP_RES, "Sleep resistance" },
+    { INOTE_ACID_RES, "Acid resistance" },
+    { INOTE_DISINT_RES, "Disintegration resistance" },
+    { INOTE_STONE_RES, "Stone resistance" },
+    { INOTE_SEARCHING, "Searching" },
+    { INOTE_REFLECTION, "Reflection" },
+    { INOTE_SEE_INVIS, "See invisible" },
+    { INOTE_INVISIBLE, "Invisible" },
+    { INOTE_STEALTH, "Stealth" },
+    { INOTE_WARNING, "Warning" },
+    { INOTE_TELEPATHY, "Telepathy" },
+    { INOTE_FAST, "Fast" },
+    { INOTE_VERY_FAST, "Very fast" },
+    { INOTE_TELEPORTITIS, "Teleportitis" },
+    { INOTE_TELE_CTRL, "Teleport control" },
+    { INOTE_FREE_ACTION, "Free action" },
+    { INOTE_SLOW_DIGESTION, "Slow digestion" },
+    { INOTE_REGENERATION, "Regeneration" },
+    { INOTE_LEVITATION, "Levitation" },
+};
+
+/* menu identifiers beyond the intrinsics' (bit + 1) */
+#define INOTE_ID_CAN_PRAY   100
+#define INOTE_ID_PROTECTION 101
+#define INOTE_ID_PRAYED     102
+
+/* ask for a number; FALSE if the player gave none (or cancelled) */
+staticfn boolean
+inote_getnum(const char *prompt, long *result)
+{
+    char buf[BUFSZ], *p;
+
+    buf[0] = '\0';
+    getlin(prompt, buf);
+    (void) mungspaces(buf);
+    if (!buf[0] || buf[0] == '\033')
+        return FALSE;
+    p = (*buf == '-') ? buf + 1 : buf;
+    if (!*p || strlen(p) > 9)
+        goto bad;
+    for (; *p; p++)
+        if (!digit(*p))
+            goto bad;
+    *result = atol(buf);
+    return TRUE;
+ bad:
+    pline("\"%s\" isn't a number; not changed.", buf);
+    return FALSE;
+}
+
+/* #intrinsics command */
+int
+dointrinsics(void)
+{
+    struct intrinsic_notes *n = &svi.inotes;
+    winid win;
+    menu_item *pick = (menu_item *) 0;
+    anything any;
+    char buf[BUFSZ], align[BUFSZ], race[BUFSZ];
+    const char *role;
+    int i, cnt;
+    unsigned long ticked = 0UL;
+    boolean can_pray = FALSE, chg_prot = FALSE, chg_prayed = FALSE;
+    long val;
+
+    win = create_nhwindow(NHW_MENU);
+    start_menu(win, MENU_BEHAVE_STANDARD);
+    /* "Chaotic Human Priest", as the hero knows themself */
+    role = (flags.female && gu.urole.name.f) ? gu.urole.name.f
+                                             : gu.urole.name.m;
+    Strcpy(align, align_str(u.ualign.type));
+    Strcpy(race, gu.urace.adj);
+    Sprintf(buf, "%s %s %s", upstart(align), upstart(race), role);
+    add_menu_heading(win, buf);
+    add_menu_str(win, "");
+    add_menu_heading(win, "Intrinsics / Extrinsics");
+    any = cg.zeroany;
+    for (i = 0; i < SIZE(inote_lines); i++) {
+        any.a_int = inote_lines[i].bit + 1;
+        add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR,
+                 inote_lines[i].name,
+                 (n->ticked & (1UL << inote_lines[i].bit))
+                     ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
+    }
+    any.a_int = INOTE_ID_PROTECTION;
+    Sprintf(buf, "Protection: %d  (pick to change)", n->protection);
+    add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
+             MENU_ITEMFLAGS_NONE);
+    any.a_int = INOTE_ID_CAN_PRAY;
+    add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, "Can pray",
+             n->can_pray ? MENU_ITEMFLAGS_SELECTED : MENU_ITEMFLAGS_NONE);
+    any.a_int = INOTE_ID_PRAYED;
+    if (n->last_prayed)
+        Sprintf(buf, "Turn last prayed: %ld (%ld turns ago)  (pick to change)",
+                n->last_prayed, svm.moves - n->last_prayed);
+    else
+        Strcpy(buf, "Turn last prayed: not known  (pick to change)");
+    add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR, buf,
+             MENU_ITEMFLAGS_NONE);
+    end_menu(win, "Your notes (pick to tick or untick):");
+    cnt = select_menu(win, PICK_ANY, &pick);
+    destroy_nhwindow(win);
+    if (cnt < 0) /* cancelled: nothing changes */
+        return ECMD_OK;
+
+    for (i = 0; i < cnt; i++) {
+        int id = pick[i].item.a_int;
+
+        if (id == INOTE_ID_CAN_PRAY)
+            can_pray = TRUE;
+        else if (id == INOTE_ID_PROTECTION)
+            chg_prot = TRUE;
+        else if (id == INOTE_ID_PRAYED)
+            chg_prayed = TRUE;
+        else if (id > 0 && id <= 32)
+            ticked |= 1UL << (id - 1);
+    }
+    if (cnt > 0)
+        free((genericptr_t) pick);
+    n->ticked = ticked;
+    n->can_pray = can_pray;
+    if (chg_prot && inote_getnum("Protection? [number]", &val))
+        n->protection = (int) val;
+    if (chg_prayed
+        && inote_getnum("Turn you last prayed? [number, 0 if not known]",
+                        &val)) {
+        if (val < 0L || val > svm.moves)
+            pline("Turn %ld hasn't happened; not changed.", val);
+        else
+            n->last_prayed = val;
+    }
+    return ECMD_OK;
+}
+
+#undef INOTE_ID_CAN_PRAY
+#undef INOTE_ID_PROTECTION
+#undef INOTE_ID_PRAYED
+
 void
 youhiding(boolean via_enlghtmt, /* enlightenment line vs topl message */
           int msgflag)          /* for variant message phrasing */

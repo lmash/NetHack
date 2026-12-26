@@ -6,8 +6,9 @@
 # bones and high scores included).  This copies only the program files to
 # $NHPLAY (default ~/nethack-play) and leaves everything else there alone.
 # If the save format changed (EDITLEVEL in include/patchlevel.h) and you
-# have saved games, it stops: they wouldn't load.  Finish them first, or
-# rerun with --force.
+# have saved games that the new version can't read, it stops.  Finish them
+# first, or rerun with --force.  Saves from an EDITLEVEL at or after the
+# one in VERSION_COMPATIBILITY still load.
 #
 #   sys/unix/install-play.sh            # install or upgrade
 #   ~/nethack-play/play                 # play (any nethack options work)
@@ -30,6 +31,11 @@ if [ ! -x "$src/nethack" ]; then
 fi
 editlevel=$(sed -n 's/^#define EDITLEVEL \([0-9][0-9]*\).*/\1/p' \
                 "$repo/include/patchlevel.h")
+# the oldest EDITLEVEL whose saves still load: the last two hex digits of
+# VERSION_COMPATIBILITY (0xMMmmPPee)
+compat=$(sed -n 's/^#define VERSION_COMPATIBILITY 0x[0-9A-Fa-f]*\([0-9A-Fa-f][0-9A-Fa-f]\)L.*/\1/p' \
+             "$repo/include/patchlevel.h")
+compat=$(printf '%d' "0x${compat:-$editlevel}")
 version=$(git -C "$repo" describe --always --dirty 2>/dev/null || echo unknown)
 
 mkdir -p "$dest/save"
@@ -46,8 +52,8 @@ done
 
 old=$(cat "$dest/.editlevel" 2>/dev/null || true)
 saves=$(ls "$dest/save" 2>/dev/null || true)
-if [ -n "$old" ] && [ "$old" != "$editlevel" ] && [ -n "$saves" ] \
-   && [ "$force" = no ]; then
+if [ -n "$old" ] && [ "$old" != "$editlevel" ] && [ "$old" -lt "$compat" ] \
+   && [ -n "$saves" ] && [ "$force" = no ]; then
     echo "The save format changed (EDITLEVEL $old -> $editlevel)." >&2
     echo "These saved games in $dest/save would no longer load:" >&2
     echo "$saves" | sed 's/^/  /' >&2

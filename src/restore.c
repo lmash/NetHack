@@ -737,6 +737,16 @@ restgamestate(NHFILE *nhfp)
     restore_msghistory(nhfp);
     restore_gamelog(nhfp);
     restore_luadata(nhfp);
+    /* #intrinsics notes: not in saves from before EDITLEVEL 4, which
+       still load (VERSION_COMPATIBILITY); those start with no notes */
+    if (savefile_incarnation() >= INOTES_INCARNATION) {
+        Sfi_ulong(nhfp, &svi.inotes.ticked, "inotes-ticked");
+        Sfi_boolean(nhfp, &svi.inotes.can_pray, "inotes-can_pray");
+        Sfi_int(nhfp, &svi.inotes.protection, "inotes-protection");
+        Sfi_long(nhfp, &svi.inotes.last_prayed, "inotes-last_prayed");
+    } else {
+        (void) memset((genericptr_t) &svi.inotes, 0, sizeof svi.inotes);
+    }
 #ifndef SFCTOOL
     /* must come after all mons & objs are restored */
     relink_timers(FALSE);

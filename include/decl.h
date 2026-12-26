@@ -1160,9 +1160,21 @@ struct instance_globals_saved_h {
     int hackpid; /* current process id */
 };
 
+/* #intrinsics: the player's own notes about the hero (insight.c).  The
+   player ticks the intrinsics; the game fills in only last_prayed, which
+   the hero knows.  One hero's notes: a second hero would need their own. */
+struct intrinsic_notes {
+    unsigned long ticked; /* bit (1 << INOTE_x) per intrinsic ticked */
+    boolean can_pray;     /* ticked "Can pray" */
+    int protection;       /* "Protection: n", as the player noted it */
+    long last_prayed;     /* turn the hero last prayed; 0: not known */
+};
+
 struct instance_globals_saved_i {
     /* decl.c */
     coord inv_pos;
+    /* insight.c */
+    struct intrinsic_notes inotes;
 };
 
 struct instance_globals_saved_k {

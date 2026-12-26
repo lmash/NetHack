@@ -1,18 +1,22 @@
 # NetHack 5.0 quality-of-life features: guide for Claude Code
 
-> **Status: v1.0.** Two single-player features for vanilla NetHack 5.0, agreed with
+> **Status: v1.0.** Three single-player features for vanilla NetHack 5.0, agreed with
 > Laura. **No co-op or multiplayer code belongs on this branch.** That work happens
 > separately, and will later be built on top of this branch.
 
 ## Goal
 
-Add two "memory aid" features to NetHack 5.0 without changing how the game plays:
+Add three "memory aid" features to NetHack 5.0 without changing how the game plays:
 
 - **F1. Level map viewer:** look at the remembered map of any level you've visited.
 - **F2. Item finder:** search every item you've seen on visited levels, including
   inside containers and in shops.
+- **F3. Intrinsics notes** (added 2026-12, agreed with Laura): `#intrinsics`, a page
+  where the player ticks the intrinsics they know the hero has, notes Protection and
+  "Can pray", and sees the turn last prayed (the only thing the game fills in).
+  See `doc/features/intrinsics.md`.
 
-Both show **only what the hero has seen and knows**. They are a convenience, never a
+All of them show **only what the hero has seen and knows**. They are a convenience, never a
 spoiler.
 
 ## Ground rules
@@ -115,6 +119,12 @@ in shops.
   that level with the square highlighted.**
 - **Free action:** no game time, no RNG calls.
 - **Storage:** saved in the save file. Small: a few hundred bytes per entry.
+
+## F3. Intrinsics notes
+
+Done; details in `doc/features/intrinsics.md`. Never fill in intrinsics or "Can
+pray" automatically (rule 2). It changed the save format (EDITLEVEL 4) in a way that
+still loads EDITLEVEL 3 saves: follow that pattern for later save changes.
 
 ## Phased plan
 
